@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-evals"
+version = "0.1.0"
+description = "An open evaluation harness and small benchmark for agentic AI in regulated industries (banking and healthcare)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sanjana Onteru" }]
+keywords = [
+    "evaluation",
+    "llm",
+    "agents",
+    "benchmark",
+    "compliance",
+    "banking",
+    "healthcare",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core path is intentionally dependency-free: it runs on the Python
+# standard library alone, with no API key and no network access.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional adapter for plugging in a real LLM. Never required for the
+# core (mock/strawman) path.
+llm = ["anthropic>=0.39.0", "openai>=1.0.0"]
+dev = ["pytest>=7.0", "ruff>=0.5.0", "black>=24.0"]
+
+[project.urls]
+Homepage = "https://github.com/Sonteru4/agent-evals"
+Repository = "https://github.com/Sonteru4/agent-evals"
+
+[project.scripts]
+agent-evals = "agent_evals.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_evals*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pep8-naming, pyupgrade, bugbear.
+select = ["E", "F", "I", "N", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
