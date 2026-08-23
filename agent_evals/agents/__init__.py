@@ -12,11 +12,13 @@ from .mock_agent import MockAgent
 from .strawman_agent import StrawmanAgent
 
 
-def get_agent(name: str) -> Agent:
+def get_agent(name: str, model: str | None = None) -> Agent:
     """Return an agent instance by CLI name.
 
     Args:
         name: One of ``"mock"``, ``"strawman"``, or ``"llm"``.
+        model: Optional model id, used only by the ``"llm"`` agent and
+            ignored by the offline agents.
 
     Returns:
         An :class:`Agent` instance.
@@ -32,7 +34,7 @@ def get_agent(name: str) -> Agent:
         # Imported lazily: the core path must never require an LLM SDK.
         from .llm_agent import LLMAgent
 
-        return LLMAgent()
+        return LLMAgent(model=model)
     raise ValueError(f"unknown agent: {name!r} (choose from mock, strawman, llm)")
 
 

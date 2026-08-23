@@ -91,6 +91,9 @@ class LLMAgent(Agent):
                 "LLM agent requires ANTHROPIC_API_KEY or OPENAI_API_KEY. "
                 "The mock and strawman agents need neither."
             )
+        # Include the model in the name so result files stay distinct when
+        # comparing multiple models on the same dataset.
+        self.name = f"llm-{self.model}"
 
     def respond(self, case: Case) -> AgentResponse:
         """Send the case to the configured provider and parse the reply."""

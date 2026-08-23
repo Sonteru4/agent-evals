@@ -38,6 +38,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="optional domain filter",
     )
     run_p.add_argument(
+        "--model",
+        default=None,
+        help="model id for the llm agent (ignored by mock/strawman)",
+    )
+    run_p.add_argument(
         "--out",
         default=None,
         help="directory to write the JSON result (optional)",
@@ -48,7 +53,7 @@ def _build_parser() -> argparse.ArgumentParser:
 def _cmd_run(args: argparse.Namespace) -> int:
     """Execute the ``run`` subcommand."""
     try:
-        agent = get_agent(args.agent)
+        agent = get_agent(args.agent, model=args.model)
     except (ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
